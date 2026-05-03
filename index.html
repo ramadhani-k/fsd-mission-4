@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem To-Do List Karyawan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="header">
+            <div class="profile-area">
+                <div class="avatar">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Profile" />
+                </div>
+                <div class="profile-info">
+                    <h2>John Doe</h2>
+                    <p>Junior Developer</p>
+                </div>
+            </div>
+            <div class="date-area">
+                <p class="day" id="current-day"></p>
+                <p class="date" id="current-date"></p>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <div class="form-group">
+                <label class="label">Tugas Baru</label>
+                <textarea id="task-input" rows="2" placeholder="Tulis tugas di sini..."></textarea>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <label class="label">Prioritas</label>
+                    <select id="task-priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="col">
+                    <label class="label">Deadline</label>
+                    <input type="date" id="task-deadline">
+                </div>
+            </div>
+            
+            <button id="btn-submit" onclick="tambahTugas()" class="btn-submit">Tambah Agenda</button>
+        </section>
+
+        <nav class="tabs">
+            <button onclick="gantiTab('todo')" id="tab-todo" class="tab-btn active">TO DO</button>
+            <button onclick="gantiTab('done')" id="tab-done" class="tab-btn">DONE</button>
+        </nav>
+
+        <main class="task-list" id="task-container"></main>
+
+        <footer class="footer">
+            <span class="task-counter" id="task-count">0 Tugas Tersisa</span>
+            <button onclick="konfirmasiHapusSemua()" class="btn-clear">Hapus Semua</button>
+        </footer>
+    </div>
+
+    <div id="modal-container" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Konfirmasi</h3>
+            <p id="modal-message"></p>
+            <div class="modal-buttons">
+                <button onclick="tutupModal()" class="modal-btn btn-cancel">Batal</button>
+                <button id="modal-confirm-btn" class="modal-btn btn-confirm">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+  
+</body>
+</html>
